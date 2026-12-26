@@ -1,0 +1,10 @@
+{
+  "corpus": "Project Gutenberg #1342 (Pride and Prejudice, Jane Austen)",
+  "corpus_sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+  "offset": 5000,
+  "length": 500,
+  "count": 100,
+  "seed": 20261220,
+  "null_seed": 20261221,
+  "takeoff_model": "uniformly random non-repeating L-bit sequence in {L, R}^500 (maximum entropy, no periodicity)"
+}

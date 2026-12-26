@@ -1,0 +1,7 @@
+# How we found it (contributor text, unverified)
+
+The brief was the Chaocipher Clearing House cell "Ciphertext and corresponding plaintext | Extended", still marked Open, with partial win p2 set at 50 of 100 frozen benchmark pairs at L <= 1000. We first wrote an independent Extended Chaocipher reference implementation and checked it on five official test vectors. The benchmark of 100 held-out Pride and Prejudice plaintexts of length 500, each enciphered under fresh random alphabets and a non-repeating 500-bit left/right takeoff key, was frozen and hashed before any attack was developed.
+
+Early attempts failed. Naive forward backtracking from t = 0 branches as 2^t before alphabet repetitions close the constraints. Fixed single-anchor beam searches (versions 3 to 7) lost the true state on sparse anchors and hit a duplicate-stage bug when alternating scoring modes. Development on a separate Alice in Wonderland corpus reached 4 of 10, then 10 and 13 of 20.
+
+What worked was version 9: bidirectional partial-alphabet constraint propagation, a progressive AVX2 beam search (20k up to 2.5M states) with two scoring modes, ranking of several candidate anchors, and a reverse-direction continuation near the message boundaries. On the development corpus it reached 18 of 20. Run blind on the frozen benchmark it solved 87 of 100 pairs, every one verified by exact re-encryption, with 0 false positives on the original 100 random-ciphertext controls and, later, 0 on 300 further controls (0 / 400). That clears partial win p2 but is three pairs short of full Criterion B.
